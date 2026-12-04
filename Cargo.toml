@@ -1,0 +1,20 @@
+[package]
+name = "eeraser"
+version = "0.0.1"
+edition = "2021"
+description = "Free disk space by cleaning known Windows caches"
+license = "MIT"
+publish = false
+
+[dependencies]
+walkdir = "2.5"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+] }
+
+[profile.release]
+lto = "thin"
+strip = true
