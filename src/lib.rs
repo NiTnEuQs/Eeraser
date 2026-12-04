@@ -1,5 +1,6 @@
 //! Find known Windows caches on one drive and delete only the files that stay selected.
 
+pub mod app;
 mod catalog;
 mod clean;
 mod drives;
